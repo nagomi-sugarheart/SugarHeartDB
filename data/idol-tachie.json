@@ -1,5 +1,5 @@
 {
- "_readme": "立ち絵の切り出し設定。head=頭頂（毛先を含む）のy座標、axis=体の中心のx座標、l/r=体の中心から絵の左端・右端までの距離。いずれも frame を基準にした元画像の座標。切り出しは head から crop.pad だけ上を上端とする。アイドルごとに \"offset\" を足すと、その値のぶん切り出しが下にずれてそのアイドルだけ上に寄る（負の値なら下に寄る／既定は0）。\"scale\" を足すと表示倍率を変えられる（既定は1）。 \"side\" に \"left\" / \"right\" を書くと、そのアイドルは必ずその側に置かれる。 \"behind\": true を書くと、その広がりは重なってよいものとして間隔の計算から外し、相手より奥に描く（なびく髪など）。",
+ "_readme": "立ち絵の切り出し設定。head=頭頂（毛先を含む）のy座標、axis=体の中心のx座標、l/r=体の中心から絵の左端・右端までの距離。いずれも frame を基準にした元画像の座標。切り出しは head から crop.pad だけ上を上端とする。アイドルごとに \"offset\" を足すと、その値のぶん切り出しが下にずれてそのアイドルだけ上に寄る（負の値なら下に寄る／既定は0）。\"scale\" を足すと表示倍率を変えられる（既定は1）。 \"side\" に \"left\" / \"right\" を書くと、そのアイドルは必ずその側に置かれる。 \"behind\": true を書くと、その広がりは重なってよいものとして間隔の計算から外し、相手より奥に描く（なびく髪など）。 \"ext\" は立ち絵画像の拡張子（既定は \"png\"。WebPの立ち絵だけ \"webp\" と書く）。",
  "frame": {
   "w": 1070,
   "h": 1511
@@ -18,13 +18,15 @@
    "head": 243,
    "axis": 545,
    "l": 216,
-   "r": 141
+   "r": 141,
+   "ext": "webp"
   },
   "aino_nagisa": {
    "head": 244,
    "axis": 532,
    "l": 204,
-   "r": 262
+   "r": 262,
+   "ext": "webp"
   },
   "aiba_yumi": {
    "head": 305,
@@ -42,7 +44,8 @@
    "head": 437,
    "axis": 574,
    "l": 193,
-   "r": 213
+   "r": 213,
+   "ext": "webp"
   },
   "akanishi_erika": {
    "head": 335,
@@ -66,13 +69,15 @@
    "head": 259,
    "axis": 540,
    "l": 277,
-   "r": 208
+   "r": 208,
+   "ext": "webp"
   },
   "abe_nana": {
    "head": 383,
    "axis": 557,
    "l": 273,
-   "r": 179
+   "r": 179,
+   "ext": "webp"
   },
   "ayase_honoka": {
    "head": 276,
@@ -84,7 +89,8 @@
    "head": 303,
    "axis": 559,
    "l": 276,
-   "r": 268
+   "r": 268,
+   "ext": "webp"
   },
   "ariura_kanna": {
    "head": 321,
@@ -96,7 +102,8 @@
    "head": 267,
    "axis": 542,
    "l": 248,
-   "r": 209
+   "r": 209,
+   "ext": "webp"
   },
   "eve_santaclaus": {
    "head": 216,
@@ -120,13 +127,15 @@
    "head": 285,
    "axis": 549,
    "l": 261,
-   "r": 317
+   "r": 317,
+   "ext": "webp"
   },
   "ichinose_shiki": {
    "head": 251,
    "axis": 530,
    "l": 260,
-   "r": 347
+   "r": 347,
+   "ext": "webp"
   },
   "ichihara_nina": {
    "head": 480,
@@ -168,13 +177,15 @@
    "head": 276,
    "axis": 594,
    "l": 263,
-   "r": 104
+   "r": 104,
+   "ext": "webp"
   },
   "eto_misaki": {
    "head": 289,
    "axis": 536,
    "l": 274,
-   "r": 321
+   "r": 321,
+   "ext": "webp"
   },
   "ebihara_naho": {
    "head": 313,
@@ -192,25 +203,29 @@
    "head": 305,
    "axis": 540,
    "l": 196,
-   "r": 329
+   "r": 329,
+   "ext": "webp"
   },
   "ohta_yuu": {
    "head": 307,
    "axis": 589,
    "l": 253,
-   "r": 122
+   "r": 122,
+   "ext": "webp"
   },
   "ohtsuki_yui": {
    "head": 303,
    "axis": 515,
    "l": 270,
-   "r": 214
+   "r": 214,
+   "ext": "webp"
   },
   "ohnishi_yuriko": {
    "head": 273,
    "axis": 552,
    "l": 178,
-   "r": 157
+   "r": 157,
+   "ext": "webp"
   },
   "ohnuma_kurumi": {
    "head": 383,
@@ -228,7 +243,8 @@
    "head": 331,
    "axis": 554,
    "l": 235,
-   "r": 223
+   "r": 223,
+   "ext": "webp"
   },
   "ogata_chieri": {
    "head": 336,
@@ -252,25 +268,29 @@
    "head": 325,
    "axis": 545,
    "l": 204,
-   "r": 194
+   "r": 194,
+   "ext": "webp"
   },
   "kamijo_haruna": {
    "head": 326,
    "axis": 568,
    "l": 271,
-   "r": 186
+   "r": 186,
+   "ext": "webp"
   },
   "kamiya_nao": {
    "head": 307,
    "axis": 558,
    "l": 214,
-   "r": 224
+   "r": 224,
+   "ext": "webp"
   },
   "kawashima_mizuki": {
    "head": 277,
    "axis": 533,
    "l": 214,
-   "r": 213
+   "r": 213,
+   "ext": "webp"
   },
   "kanzaki_ranko": {
    "head": 296,
@@ -283,13 +303,15 @@
    "head": 323,
    "axis": 527,
    "l": 252,
-   "r": 230
+   "r": 230,
+   "ext": "webp"
   },
   "kitagawa_mahiro": {
    "head": 334,
    "axis": 533,
    "l": 261,
-   "r": 216
+   "r": 216,
+   "ext": "webp"
   },
   "kita_hinako": {
    "head": 354,
@@ -301,19 +323,22 @@
    "head": 413,
    "axis": 541,
    "l": 179,
-   "r": 127
+   "r": 127,
+   "ext": "webp"
   },
   "kiba_manami": {
    "head": 290,
    "axis": 516,
    "l": 250,
-   "r": 274
+   "r": 274,
+   "ext": "webp"
   },
   "kimura_natsuki": {
    "head": 309,
    "axis": 561,
    "l": 161,
-   "r": 135
+   "r": 135,
+   "ext": "webp"
   },
   "cathy_graham": {
    "head": 239,
@@ -361,26 +386,30 @@
    "head": 245,
    "axis": 547,
    "l": 298,
-   "r": 235
+   "r": 235,
+   "ext": "webp"
   },
   "kurosaki_chitose": {
    "head": 250,
    "axis": 581,
    "l": 494,
    "r": 266,
-   "behind": true
+   "behind": true,
+   "ext": "webp"
   },
   "kate": {
    "head": 283,
    "axis": 542,
    "l": 239,
-   "r": 218
+   "r": 218,
+   "ext": "webp"
   },
   "koga_koharu": {
    "head": 456,
    "axis": 568,
    "l": 287,
-   "r": 235
+   "r": 235,
+   "ext": "webp"
   },
   "koshimizu_sachiko": {
    "head": 409,
@@ -392,13 +421,15 @@
    "head": 373,
    "axis": 546,
    "l": 278,
-   "r": 214
+   "r": 214,
+   "ext": "webp"
   },
   "kobayakawa_sae": {
    "head": 353,
    "axis": 539,
    "l": 282,
-   "r": 330
+   "r": 330,
+   "ext": "webp"
   },
   "kohinata_miho": {
    "head": 308,
@@ -458,7 +489,8 @@
    "head": 393,
    "axis": 520,
    "l": 270,
-   "r": 200
+   "r": 200,
+   "ext": "webp"
   },
   "sakurai_momoka": {
    "head": 421,
@@ -470,7 +502,8 @@
    "head": 435,
    "axis": 546,
    "l": 159,
-   "r": 192
+   "r": 192,
+   "ext": "webp"
   },
   "sajo_yukimi": {
    "head": 467,
@@ -482,7 +515,8 @@
    "head": 193,
    "axis": 504,
    "l": 218,
-   "r": 350
+   "r": 350,
+   "ext": "webp"
   },
   "sawada_marina": {
    "head": 247,
@@ -494,7 +528,8 @@
    "head": 404,
    "axis": 492,
    "l": 199,
-   "r": 254
+   "r": 254,
+   "ext": "webp"
   },
   "shiomi_shuko": {
    "head": 268,
@@ -506,7 +541,8 @@
    "head": 174,
    "axis": 511,
    "l": 184,
-   "r": 356
+   "r": 356,
+   "ext": "webp"
   },
   "shibuya_rin": {
    "head": 286,
@@ -536,7 +572,8 @@
    "head": 343,
    "axis": 560,
    "l": 235,
-   "r": 221
+   "r": 221,
+   "ext": "webp"
   },
   "shiragiku_hotaru": {
    "head": 335,
@@ -548,13 +585,15 @@
    "head": 398,
    "axis": 537,
    "l": 162,
-   "r": 352
+   "r": 352,
+   "ext": "webp"
   },
   "shirayuki_chiyo": {
    "head": 321,
    "axis": 542,
    "l": 159,
-   "r": 147
+   "r": 147,
+   "ext": "webp"
   },
   "sugisaka_umi": {
    "head": 261,
@@ -572,25 +611,29 @@
    "head": 343,
    "axis": 528,
    "l": 244,
-   "r": 234
+   "r": 234,
+   "ext": "webp"
   },
   "seki_hiromi": {
    "head": 320,
    "axis": 552,
    "l": 233,
-   "r": 180
+   "r": 180,
+   "ext": "webp"
   },
   "sena_shiori": {
    "head": 240,
    "axis": 535,
    "l": 336,
-   "r": 276
+   "r": 276,
+   "ext": "webp"
   },
   "senzaki_ema": {
    "head": 297,
    "axis": 560,
    "l": 250,
-   "r": 172
+   "r": 172,
+   "ext": "webp"
   },
   "soma_natsumi": {
    "head": 256,
@@ -620,13 +663,15 @@
    "head": 278,
    "axis": 566,
    "l": 212,
-   "r": 332
+   "r": 332,
+   "ext": "webp"
   },
   "takamori_aiko": {
    "head": 301,
    "axis": 539,
    "l": 244,
-   "r": 218
+   "r": 218,
+   "ext": "webp"
   },
   "tada_riina": {
    "head": 318,
@@ -644,7 +689,8 @@
    "head": 329,
    "axis": 528,
    "l": 124,
-   "r": 207
+   "r": 207,
+   "ext": "webp"
   },
   "tsujino_akari": {
    "head": 264,
@@ -680,13 +726,15 @@
    "head": 272,
    "axis": 537,
    "l": 229,
-   "r": 229
+   "r": 229,
+   "ext": "webp"
   },
   "nakano_yuka": {
    "head": 385,
    "axis": 519,
    "l": 190,
-   "r": 279
+   "r": 279,
+   "ext": "webp"
   },
   "natalia": {
    "head": 322,
@@ -698,31 +746,36 @@
    "head": 287,
    "axis": 580,
    "l": 330,
-   "r": 292
+   "r": 292,
+   "ext": "webp"
   },
   "narumiya_yume": {
    "head": 375,
    "axis": 556,
    "l": 207,
-   "r": 238
+   "r": 238,
+   "ext": "webp"
   },
   "nanjo_hikaru": {
    "head": 476,
    "axis": 529,
    "l": 211,
-   "r": 226
+   "r": 226,
+   "ext": "webp"
   },
   "namba_emi": {
    "head": 285,
    "axis": 549,
    "l": 237,
-   "r": 221
+   "r": 221,
+   "ext": "webp"
   },
   "nishikawa_honami": {
    "head": 319,
    "axis": 561,
    "l": 231,
-   "r": 364
+   "r": 364,
+   "ext": "webp"
   },
   "nishijima_kai": {
    "head": 199,
@@ -752,25 +805,29 @@
    "head": 254,
    "axis": 574,
    "l": 311,
-   "r": 235
+   "r": 235,
+   "ext": "webp"
   },
   "hattori_toko": {
    "head": 193,
    "axis": 534,
    "l": 246,
-   "r": 227
+   "r": 227,
+   "ext": "webp"
   },
   "hamakawa_ayuna": {
    "head": 210,
    "axis": 514,
    "l": 213,
-   "r": 242
+   "r": 242,
+   "ext": "webp"
   },
   "hamaguchi_ayame": {
    "head": 283,
    "axis": 510,
    "l": 115,
-   "r": 170
+   "r": 170,
+   "ext": "webp"
   },
   "hayasaka_mirei": {
    "head": 388,
@@ -800,7 +857,8 @@
    "head": 344,
    "axis": 535,
    "l": 203,
-   "r": 232
+   "r": 232,
+   "ext": "webp"
   },
   "hisakawa_hayate": {
    "head": 337,
@@ -818,19 +876,22 @@
    "head": 278,
    "axis": 555,
    "l": 256,
-   "r": 222
+   "r": 222,
+   "ext": "webp"
   },
   "hyodo_rena": {
    "head": 190,
    "axis": 548,
    "l": 190,
-   "r": 219
+   "r": 219,
+   "ext": "webp"
   },
   "fukuyama_mai": {
    "head": 466,
    "axis": 533,
    "l": 273,
-   "r": 292
+   "r": 292,
+   "ext": "webp"
   },
   "fujii_tomo": {
    "head": 217,
@@ -854,7 +915,8 @@
    "head": 398,
    "axis": 577,
    "l": 285,
-   "r": 295
+   "r": 295,
+   "ext": "webp"
   },
   "furusawa_yoriko": {
    "head": 256,
@@ -878,13 +940,15 @@
    "head": 423,
    "axis": 564,
    "l": 332,
-   "r": 311
+   "r": 311,
+   "ext": "webp"
   },
   "hori_yuko": {
    "head": 275,
    "axis": 547,
    "l": 283,
-   "r": 217
+   "r": 217,
+   "ext": "webp"
   },
   "honda_mio": {
    "head": 337,
@@ -902,7 +966,8 @@
    "head": 270,
    "axis": 547,
    "l": 262,
-   "r": 224
+   "r": 224,
+   "ext": "webp"
   },
   "matsuo_chizuru": {
    "head": 291,
@@ -914,7 +979,8 @@
    "head": 309,
    "axis": 548,
    "l": 170,
-   "r": 274
+   "r": 274,
+   "ext": "webp"
   },
   "matsubara_saya": {
    "head": 396,
@@ -944,7 +1010,8 @@
    "head": 261,
    "axis": 530,
    "l": 200,
-   "r": 212
+   "r": 212,
+   "ext": "webp"
   },
   "manabe_itsuki": {
    "head": 218,
@@ -956,7 +1023,8 @@
    "head": 313,
    "axis": 559,
    "l": 375,
-   "r": 228
+   "r": 228,
+   "ext": "webp"
   },
   "mizuno_midori": {
    "head": 236,
@@ -992,7 +1060,8 @@
    "head": 370,
    "axis": 539,
    "l": 301,
-   "r": 262
+   "r": 262,
+   "ext": "webp"
   },
   "mukai_takumi": {
    "head": 278,
@@ -1010,7 +1079,8 @@
    "head": 399,
    "axis": 534,
    "l": 191,
-   "r": 194
+   "r": 194,
+   "ext": "webp"
   },
   "muramatsu_sakura": {
    "head": 456,
@@ -1040,13 +1110,15 @@
    "head": 426,
    "axis": 524,
    "l": 196,
-   "r": 305
+   "r": 305,
+   "ext": "webp"
   },
   "morikubo_nono": {
    "head": 363,
    "axis": 525,
    "l": 122,
-   "r": 154
+   "r": 154,
+   "ext": "webp"
   },
   "moroboshi_kirari": {
    "head": 101,
@@ -1107,13 +1179,15 @@
    "head": 353,
    "axis": 536,
    "l": 282,
-   "r": 154
+   "r": 154,
+   "ext": "webp"
   },
   "yokoyama_chika": {
    "head": 524,
    "axis": 556,
    "l": 245,
-   "r": 252
+   "r": 252,
+   "ext": "webp"
   },
   "yoshioka_saki": {
    "head": 212,
@@ -1137,7 +1211,8 @@
    "head": 503,
    "axis": 578,
    "l": 263,
-   "r": 123
+   "r": 123,
+   "ext": "webp"
   },
   "wakabayashi_tomoka": {
    "head": 283,

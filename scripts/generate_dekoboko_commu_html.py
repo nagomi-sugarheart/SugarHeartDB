@@ -14,7 +14,15 @@ REPO = Path(__file__).parent.parent
 MERGED = REPO / "scripts" / "merged_commu.json"
 OUT = REPO / "scripts" / "dekoboko_commu_section.html"
 
-CDN = "https://res.cloudinary.com/dnmzdghoi/image/upload/f_auto,q_auto/Deresute/Event/DekobokoSpeedStar"
+# 画像は画像リポジトリ（scripts/img_hosting.py の振り分け先）の作業コピーから拡張子を調べてURLにする
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import img_hosting  # noqa: E402
+
+EV = "Deresute/Event/DekobokoSpeedStar"
+
+
+def log_url(code):
+    return img_hosting.url_of(f"{EV}/log/{code}")
 
 EPISODE_LABELS = {
     "trailer": "予告", "op": "オープニング",
@@ -30,7 +38,7 @@ def esc(s):
 
 
 def frame_url(frame):
-    return f"{CDN}/commu/{frame.split('_')[0]}"
+    return img_hosting.url_of(f"{EV}/commu/{frame.split('_')[0]}")
 
 
 def render_line(e):
@@ -92,7 +100,7 @@ def main():
         logs = "\n".join(
             f'    <details class="dss-log">\n'
             f'        <summary>コミュログ画像を表示（{LOG_LABELS[c]}）</summary>\n'
-            f'        <img class="lightbox-trigger" src="{CDN}/log/{c}" alt="{esc(sec["tab"])} コミュログ（{LOG_LABELS[c]}）" loading="lazy">\n'
+            f'        <img class="lightbox-trigger" src="{log_url(c)}" alt="{esc(sec["tab"])} コミュログ（{LOG_LABELS[c]}）" loading="lazy">\n'
             f'    </details>' for c in sec["log"])
 
         rows_html = "\n        ".join(rows)

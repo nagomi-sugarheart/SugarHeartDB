@@ -6,6 +6,9 @@
   python scripts/img_hosting.py Deresute/Event/GoJustGo/commu/0001a.jpg
     → repo: sugarheartdb-img-deresute3
       url : https://sugarheartdb-img-deresute3.pages.dev/Deresute/Event/GoJustGo/commu/0001a.jpg
+
+  python scripts/img_hosting.py add ~/new.png Mobamas/Foo/Bar.png
+    → 置き先リポジトリの作業コピーにコピーし、配信URLを表示（コミット・プッシュは別途）
 """
 import sys
 from urllib.parse import quote
@@ -60,6 +63,56 @@ def url(path: str) -> str:
     return f"https://{repo_name(path)}.pages.dev/{quote(path, safe=_SAFE)}"
 
 
+def repo_dir(path: str) -> str:
+    """画像リポジトリの作業コピーの場所（既定: このリポジトリと同じ階層）。環境変数 IMG_REPOS_DIR で変更可。"""
+    import os
+
+    base = os.environ.get("IMG_REPOS_DIR") or os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "..")
+    )
+    return os.path.join(base, repo_name(path))
+
+
+def url_of(stem: str) -> str:
+    """拡張子なしのパスから、画像リポジトリの作業コピーに実在するファイルを探して配信URLを返す。"""
+    import glob
+    import os
+
+    hits = [p for p in glob.glob(glob.escape(os.path.join(repo_dir(stem), stem)) + ".*") if os.path.isfile(p)]
+    if len(hits) != 1:
+        raise SystemExit(f"{stem}.* が {repo_dir(stem)} に {len(hits)} 件あります（1件である必要があります）")
+    return url(stem + os.path.splitext(hits[0])[1])
+
+
+def add(src: str, path: str, force: bool = False) -> str:
+    """画像ファイル src を、path（拡張子付き）の置き先リポジトリの作業コピーへコピーし、配信URLを返す。
+
+    コミットとプッシュは別途行う（git -C <repo_dir> add/commit/push）。プッシュすると数十秒で配信される。
+    """
+    import os
+    import shutil
+
+    d = repo_dir(path)
+    if not os.path.isdir(os.path.join(d, ".git")):
+        raise SystemExit(
+            f"{d} がありません。先に git clone --depth 1 "
+            f"https://github.com/{OWNER}/{repo_name(path)} {d} を実行してください。"
+        )
+    dst = os.path.join(d, path)
+    if os.path.exists(dst) and not force:
+        raise SystemExit(f"{dst} はすでにあります（上書きするなら --force）")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copy2(src, dst)
+    return url(path)
+
+
 if __name__ == "__main__":
-    for p in sys.argv[1:]:
-        print(f"repo: {repo_name(p)}\nurl : {url(p)}")
+    args = sys.argv[1:]
+    if args[:1] == ["add"]:
+        # python scripts/img_hosting.py add <元ファイル> <置き先パス（拡張子付き）> [--force]
+        force = "--force" in args
+        rest = [a for a in args[1:] if a != "--force"]
+        print(add(rest[0], rest[1], force))
+    else:
+        for p in args:
+            print(f"repo: {repo_name(p)}\nurl : {url(p)}")

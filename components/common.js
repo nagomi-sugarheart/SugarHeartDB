@@ -151,7 +151,7 @@ function initV2Cycler(images, imgId, counterId) {
     if (total) total.textContent = images.length;
     if (!img) return;
 
-    function isVideo(url) { return url.indexOf('/video/upload/') !== -1; }
+    function isVideo(url) { return /\.(mp4|webm|mov)([?#]|$)/i.test(url); }
 
     // 動画URLが含まれる場合のみ <video> 要素を生成
     var vid = null;

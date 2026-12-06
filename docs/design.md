@@ -147,5 +147,5 @@ Deresute/Mobamas の各カード詳細ページ（計77ページ）はすべて�
 
 ### メタ情報の規約
 
-- `og:image` ・ favicon は必ずCloudinary URL（`https://res.cloudinary.com/dnmzdghoi/...`）を使用する。`github.io` の旧URLやリポジトリ相対パスは禁止
+- `og:image` ・ favicon は必ず画像リポジトリの配信URL（`https://sugarheartdb-img-general.pages.dev/...`）を使用する。`github.io` の旧URLやリポジトリ相対パスは禁止
 - `twitter:title` は `og:title` と同じ、ページ固有のタイトルにする（サイト名の使い回し等は禁止）
