@@ -2,10 +2,15 @@
    SugarHeartDB カード詳細 共通サイドバー（カード一覧）コンポーネント
    カードを追加・変更するときはこのファイルの CARDS だけ編集すればOK
    - href は <base href="/SugarHeartDB/"> からの相対パス
-   - アイコンは href の「.html → Icon」置換で Cloudinary public_id を自動導出
+   - アイコンは href の「.html → Icon.jpg」置換で画像置き場のURLを自動導出
    ============================================================ */
 (function () {
-    var CLOUDINARY = 'https://res.cloudinary.com/dnmzdghoi/image/upload/f_auto,q_auto/';
+    // 画像置き場（Cloudflare Pages）。振り分けは scripts/img_hosting.py と同じ：
+    // デレステのカードは deresute6、それ以外は general
+    function iconUrl(path) {
+        var repo = path.indexOf('Deresute/') === 0 ? 'deresute6' : 'general';
+        return 'https://sugarheartdb-img-' + repo + '.pages.dev/' + encodeURI(path) + 'Icon.jpg';
+    }
 
     var CARDS = [
         { href: 'Mobamas/SatoShin/SatoShin.html', name: '佐藤心' },
@@ -93,7 +98,7 @@
         '<div class="sb-list">';
     CARDS.forEach(function (c) {
         var active = current.slice(-(c.href.length + 1)) === '/' + c.href;
-        var icon = CLOUDINARY + c.href.replace(/\.html$/, '') + 'Icon';
+        var icon = iconUrl(c.href.replace(/\.html$/, ''));
         html += '<a class="sb-item' + (active ? ' active' : '') + '" href="' + c.href + '">' +
             '<img class="sb-icon" src="' + icon + '" alt="" loading="lazy">' +
             '<div class="nm">' + c.name + '</div>' +

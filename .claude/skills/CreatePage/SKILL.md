@@ -5,13 +5,12 @@
 
 **参考実装（テンプレート）: 凸凹スピードスター / Happy New Yeah！**
 - 突合: `scripts/merge_dekoboko_commu.py` → `scripts/merged_commu.json`
-- アップロード: `scripts/upload_dekoboko_commu.py`
+- 画像の配置: `scripts/img_hosting.py`（手順4）
 - HTML生成: `scripts/generate_dekoboko_commu_html.py`
 - 完成ページ: `Deresute/Event/DekobokoSpeedStar.html` / `Deresute/Event/HappyNewYeah.html`
 
 **【重要】スクリプト・データはイベント別の名前で作成する**（`merged_commu.json` を上書きしない）。
-例: `merge_{event}_commu.py` → `merged_{event}_commu.json`、`generate_{event}_commu_html.py`、
-`upload_{event}_commu.py`。既存イベントのデータ（CreateYoutubeで再利用）を保護するため。
+例: `merge_{event}_commu.py` → `merged_{event}_commu.json`、`generate_{event}_commu_html.py`。既存イベントのデータ（CreateYoutubeで再利用）を保護するため。
 
 ## ユーザーが毎回指定するもの
 1. **スクショフォルダ**（例 `C:\Users\sawas\Downloads\comm_frames\{イベント名}_{日時}`）
@@ -68,12 +67,15 @@
 - 確定した誤りを `DISPLAY_FIXES` に文脈付き置換で追加して再実行
 - 完成データからランダムに数行選び、フレーム画像と話者・テキストの一致を抜き取り確認
 
-### 4. Cloudinaryアップロード
-`scripts/upload_dekoboko_commu.py` をコピーして調整し、バックグラウンド実行する。
-- 認証: `CLOUDINARY_URL` を `~/.claude.json` 内の `cloudinary-url` から取得して環境変数に設定
-- public_id: `Deresute/Event/{イベント名}/commu/{NNNN}`（使用フレームのみ）と `.../log/{code}`
-- **10MB超のログPNGはPILでJPEG(quality=88)に圧縮して再アップロード**
-- 完了後 `_cloudinary_upload_map.json` に追記されることを確認
+### 4. 画像リポジトリへの配置
+デレステの画像は `scripts/img_hosting.py` の振り分けで置き先が決まる（新しいイベントは基本 `sugarheartdb-img-deresute6`。
+1GBを超えそうなら新しいリポジトリを作り、振り分けルールを追加する）。
+- 置き先リポジトリを SugarHeartDB と同じ階層に clone しておく（`git clone --depth 1 https://github.com/nagomi-sugarheart/sugarheartdb-img-deresute6`）
+- パス: `Deresute/Event/{イベント名}/commu/{NNNN}.jpg`（使用フレームのみ）と `.../log/{code}.png`。**拡張子は元ファイルのまま**
+- `python scripts/img_hosting.py add <元ファイル> <パス>` でコピー（大量なら同じ関数 `img_hosting.add()` をループで呼ぶ）
+- **画質は落とさない（再圧縮しない）。** ただし1ファイル25MB超はCloudflare Pagesに置けないので、その場合だけユーザーに相談する
+- 画像リポジトリで `main` にコミット・プッシュし、数十秒後に配信URLが200になることを数枚確認する
+- HTMLには `img_hosting.url(パス)` の配信URLを書く
 
 ### 5. 再生開始秒の算出
 各話の開始秒 = **直前セリフの完了時刻**（タイトルカード表示開始）。

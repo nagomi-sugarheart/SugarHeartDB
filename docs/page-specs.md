@@ -30,7 +30,7 @@ Deresute/Mobamas 計77ページすべて、以下の v2 系クラス構成・共
 - **左サイドバー（カード一覧）は `components/sidebar.js` が注入する**（PCのみ表示、スマホは非表示）
   - `.v2-detail-layout` の直下に `<script src="components/sidebar.js"></script>` を置くだけでよい
   - カードの追加・変更は `sidebar.js` 内の `CARDS` 配列を編集するだけでよい（HTML側は触らない）
-  - アイコンURLは `href`（例：`Deresute/HeartToHeart/HeartToHeart.html`）の末尾 `.html` を `Icon` に置換してCloudinary public_idを自動導出する（例：`.../HeartToHeart/HeartToHeartIcon`）
+  - アイコンURLは `href`（例：`Deresute/HeartToHeart/HeartToHeart.html`）の末尾 `.html` を `Icon.jpg` に置換して自動導出する（例：`https://sugarheartdb-img-deresute6.pages.dev/Deresute/HeartToHeart/HeartToHeartIcon.jpg`。デレステは `deresute6`、モバマスは `general`）。アイコン画像はJPEGで置くこと
   - 現在アクティブなカードの判定はURL（`location.pathname`）から自動で行われる
 - メインエリア（`.v2-detail-main`）：
   - `.v2-title-block` … カード名＋実装日
@@ -40,7 +40,7 @@ Deresute/Mobamas 計77ページすべて、以下の v2 系クラス構成・共
   - シンデレラガールズ劇場（`.v2-theater` 系）
   - `.v2-gallery` … 関連ギャラリー（横スクロール）
   - `.v2-related` … 関連ページリンク
-- カード画像は `#v2-card-main-img` の `data-images` 属性（`|` 区切りのCloudinary URL）に列挙するだけでよい。`components/common.js` が `DOMContentLoaded` 時に自動検出して `initV2Cycler` を初期化する（ページ側でのインライン初期化スクリプトは不要・廃止済み）
+- カード画像は `#v2-card-main-img` の `data-images` 属性（`|` 区切りの画像URL。動画は拡張子 `.mp4`/`.webm` で判定される）に列挙するだけでよい。`components/common.js` が `DOMContentLoaded` 時に自動検出して `initV2Cycler` を初期化する（ページ側でのインライン初期化スクリプトは不要・廃止済み）
 
 ## 新規ページ作成時のテンプレート
 

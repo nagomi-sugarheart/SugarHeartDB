@@ -58,43 +58,30 @@ CreatePageで作成済みのイベントコミュページに対し、撮り直�
    **手順7で再生成**すればよい（直接編集しなくてよい。手作業置換は文字化けの原因になる）
    - **目視・照合はSonnetサブエージェントに並行委任してよい**（画像シートのReadと本文突合は独立作業）
 
-### 2. Cloudinaryアップロード
-public_id の命名規則（`Deresute/Event/{イベント名}/commu/` 配下）:
+### 2. 画像リポジトリへの配置
+パスの命名規則（`Deresute/Event/{イベント名}/commu/` 配下。**拡張子は元ファイルのまま付ける**）:
 - タイトルカード: `title_OP`, `title_1` 〜 `title_5`, `title_ED`
 - セリフshot: **直前フレーム番号+英字**（例: 0089の次に入るなら `0089a`、連続挿入は `0243a/0243b/0243c`）
 
-アップロード方法（**推奨: cloudinary Python SDK 直接**）:
-MCPの `upload-asset` は `file://` のローカルパスを読めない（ENOENT）。環境変数にAPIキーも無い。
-だが `~/.claude.json` 内に `cloudinary://{key}:{secret}@dnmzdghoi` 形式のURLがあるので、これを
-`CLOUDINARY_URL` に設定すればSDKで直接アップロードできる（**枚数が多くても署名不要・日本語パスもOK**）:
-```python
-import json,re,os,ssl,urllib3
-d=open(r'C:/Users/sawas/.claude.json',encoding='utf-8').read()
-os.environ['CLOUDINARY_URL']=re.search(r'cloudinary://[0-9]+:[^"\']+@dnmzdghoi',d).group(0)
-ssl._create_default_https_context=ssl._create_unverified_context
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-import cloudinary, cloudinary.uploader as up
-cloudinary.CERT_KWARGS={"cert_reqs":"CERT_NONE"}; up._http=urllib3.PoolManager(cert_reqs="CERT_NONE")
-up.upload('C:/Users/sawas/Pictures/欠損部分/xxx.png', public_id='Deresute/Event/{ev}/commu/{pid}', overwrite=True)
-```
-- フォールバック（認証URLが見つからない時）: `mcp__cloudinary__sign-upload` で全ファイル分の署名を
-  一括取得し、curlでPOST（`file=@`＋api_key/signature/timestamp/colors/overwrite/public_id を全て渡す。
-  日本語パスは失敗しやすいので `/c/temp_upload/` 等ASCIIパスにコピーしてから実行し完了後削除）
-- `_cloudinary_upload_map.json` に追記する際は **`json.dump(..., indent=1, ensure_ascii=False)`**
-  （元ファイルはindent=1。indent=2で書くと全行差分になる）
+配置方法:
+- 置き先は `python scripts/img_hosting.py <パス>` で確認する（イベントごとに `sugarheartdb-img-deresute1`〜`5` に振り分け済み）。
+  そのリポジトリを SugarHeartDB と同じ階層に clone しておく
+- `python scripts/img_hosting.py add <元ファイル> <パス>` で作業コピーへコピー（日本語の元ファイルパスもそのまま使える）
+- **画質は落とさない（再圧縮・形式変換しない）**
+- 画像リポジトリで `main` にコミット・プッシュする（プッシュしないと配信されない）。HTMLには配信URLを書く
 
 ### 3. HTMLの更新
 1. **タイトルカード差し替え**: `.dss-title-card img` の src を `commu/title_*` に変更（altは変更不要）
 2. **旧タイトル画像を各話コミュの先頭へ**: 旧画像は場所カードなので、各話 `<div class="dss-lines">` の
    直後に場面テキスト行として挿入する（既存の「居酒屋」行と同じ形式）:
    ```html
-   <div class="ev-dialog-row"><div class="ev-shot"><img src=".../commu/0008" alt="12月 某日・旅館" loading="lazy"></div><div class="ev-text"><div class="dss-stage-text">12月 某日・旅館</div></div></div>
+   <div class="ev-dialog-row"><div class="ev-shot"><img src=".../commu/0008.jpg" alt="12月 某日・旅館" loading="lazy"></div><div class="ev-text"><div class="dss-stage-text">12月 某日・旅館</div></div></div>
    ```
    テキストは dialogues.csv の該当行の `center_text` を使う。
    **同じ画像がもとから本文中にある場合は挿入を省略**。予告タブのタイトルが正しいタイトル画像なら変更しない
 3. **shotなし行に画像を配備**: `class="ev-dialog-row no-shot"` → `class="ev-dialog-row"` にし、
    `<div class="ev-shot"><img src=... alt="{話者}のセリフ" loading="lazy"></div>` を `ev-text` の前に挿入
-   - public_id割当は、その行の**直前に本文で使われているフレーム番号+英字**を自動採番すると衝突しない
+   - 画像パス割当は、その行の**直前に本文で使われているフレーム番号+英字**を自動採番すると衝突しない
      （no-shot行をスクリプトで走査し、直前の `commu/NNNN` を記憶して `NNNNa/NNNNb...` を振る）
    - 本文置換はスクリプトで一括処理し、各誤記修正は `assert count==1` を付けて取りこぼし・多重置換を防ぐ
 4. **写り込みshotの差し替え**（該当あれば）: no-shot行でない既存shotでも、TOUCH表示や次カットが
@@ -122,14 +109,14 @@ up.upload('C:/Users/sawas/Pictures/欠損部分/xxx.png', public_id='Deresute/Ev
 `data/search-index.json` を手で編集しないこと（文字化けの原因）。差分は該当行のみになるのが正。
 
 ### 6. 検証
-- HTML: `no-shot` の残数（=撮り漏れ数。Twitter告知行を除いた実撮り漏れを把握）、新public_idの
+- HTML: `no-shot` の残数（=撮り漏れ数。Twitter告知行を除いた実撮り漏れを把握）、新しい画像パスの
   出現回数、`data-start` 値、`dss-stage-text` 行数を grep で確認
 - CDN: 新URLを `curl -s -o /dev/null -w "%{http_code}"` で数枚スポットチェック（200であること）
 - SRT: 章タイトル字幕の開始・終了、挿入エントリ、先頭/末尾のシフト結果を目視確認
 
 ### 7. コミット
 CLAUDE.local.md の方針に従いローカルコミットのみ（push・PR不要）。
-対象: イベントページHTML・`_cloudinary_upload_map.json`・`data/search-index.json`
+対象: イベントページHTML・`data/search-index.json`（画像は画像リポジトリ側でコミット・プッシュ済みであること）
 （Gドライブのファイルはgit管理外）。**複数イベントを一度に処理した場合もイベントごとに何をしたかを
 コミットメッセージに整理**し、撮り漏れ・写り込み差し替え・SRTへのエントリ挿入があれば明記する。
 一時ファイル（画像シート・ASCIIコピー・`_tmp_*`）は削除してからコミットする。
