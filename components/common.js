@@ -381,7 +381,7 @@ function initV2Cycler(images, imgId, counterId) {
         name.className = 'commu-pager-name';
         name.textContent = labelOf(leaf);
         b.append(cap, name);
-        if (cls === 'next') b.append(' ›');
+        if (cls === 'next') b.append(' ▶');
         b.addEventListener('click', function () { onGo(leaf); });
         return b;
     }
@@ -402,7 +402,7 @@ function initV2Cycler(images, imgId, counterId) {
             var nav = document.createElement('nav');
             nav.className = 'commu-pager';
             nav.setAttribute('aria-label', '話の移動');
-            if (i > 0) nav.appendChild(makeBtn('prev', '‹ 前の話', leaves[i - 1], go));
+            if (i > 0) nav.appendChild(makeBtn('prev', '◀ 前の話', leaves[i - 1], go));
             if (i < leaves.length - 1) nav.appendChild(makeBtn('next', '次の話', leaves[i + 1], go));
             leaf.panel.appendChild(nav);
         });

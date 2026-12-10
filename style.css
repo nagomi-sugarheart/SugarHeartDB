@@ -7770,33 +7770,35 @@ input[name="dialogue-tab"] {
     }
 }
 
-/* コミュの「前の話／次の話」ボタン（components/common.js が自動で追加） */
+/* コミュの「前の話／次の話」ボタン（components/common.js が自動で追加）
+   見た目は「◀ イベント一覧へ」（.related-foot .nav-events a）に合わせている */
 .commu-pager {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     margin-top: 20px;
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px dashed var(--sh-line);
 }
 .commu-pager-btn {
     min-width: 0;
-    display: flex;
+    display: inline-flex;
     align-items: baseline;
     gap: 6px;
-    padding: 6px 4px;
-    border: none;
-    background: none;
-    color: var(--sh-text-soft);
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    background: #fff;
+    color: var(--sh-pink-deep);
     font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-.commu-pager-btn.next { margin-left: auto; color: var(--sh-pink-deep); }
-.commu-pager-btn:hover .commu-pager-name { text-decoration: underline; }
-.commu-pager-name {
+    font-size: 11.5px;
     font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--sh-line-soft);
+    cursor: pointer;
     white-space: nowrap;
+    transition: background .15s;
 }
+.commu-pager-btn:hover { background: var(--sh-pink-soft); }
+.commu-pager-btn.next { margin-left: auto; }
+.commu-pager-cap { font-weight: 400; }
+.commu-pager-name { overflow: hidden; text-overflow: ellipsis; }
