@@ -322,3 +322,96 @@ function initV2Cycler(images, imgId, counterId) {
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
     });
 })();
+
+/* ============================================================
+   コミュの「前の話／次の話」ボタン
+   - .tab-group.dss-commu の各話（タブパネル）の末尾に自動で追加する
+   - 押すと隣のタブに切り替え、タブ一覧の位置まで戻す（ページ一番下から読み進められる）
+   - 入れ子のタブ（例: 心 › 山中 / 村 …）は、末端のタブを順番に並べて行き来する
+============================================================ */
+(function () {
+    'use strict';
+
+    var HEADER_OFFSET = 80; // 固定ヘッダーぶんの余白
+
+    // グループ直属の要素だけを返す（入れ子のタブを含めない）
+    function own(group, selector) {
+        return Array.from(group.querySelectorAll(selector)).filter(function (el) {
+            return el.closest('.tab-group') === group;
+        });
+    }
+    function tabIdOf(btn) {
+        var m = (btn.getAttribute('onclick') || '').match(/switchTab\(\s*this\s*,\s*['"]([^'"]+)['"]\s*\)/);
+        return m ? m[1] : null;
+    }
+    function panelOf(group, id) {
+        return own(group, '.tab-panel').find(function (p) { return p.dataset.tab === id; }) || null;
+    }
+
+    // 末端のタブ（＝1話ぶん）を順番に集める
+    function collectLeaves(group, path, leaves) {
+        own(group, '.tab-item').forEach(function (btn) {
+            var id = tabIdOf(btn);
+            var panel = id && panelOf(group, id);
+            if (!panel) return;
+            var step = { btn: btn, id: id };
+            var subs = Array.from(panel.querySelectorAll('.tab-group')).filter(function (g) {
+                return g.parentElement.closest('.tab-panel') === panel;
+            });
+            if (subs.length) {
+                subs.forEach(function (g) { collectLeaves(g, path.concat(step), leaves); });
+            } else {
+                leaves.push({ path: path.concat(step), panel: panel });
+            }
+        });
+    }
+
+    function labelOf(leaf) {
+        return leaf.path.map(function (s) { return s.btn.textContent.trim(); }).join(' › ');
+    }
+
+    function makeBtn(cls, caption, leaf, onGo) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'commu-pager-btn ' + cls;
+        var cap = document.createElement('span');
+        cap.className = 'commu-pager-cap';
+        cap.textContent = caption;
+        var name = document.createElement('span');
+        name.className = 'commu-pager-name';
+        name.textContent = labelOf(leaf);
+        b.append(cap, name);
+        b.addEventListener('click', function () { onGo(leaf); });
+        return b;
+    }
+
+    function initGroup(root) {
+        var leaves = [];
+        collectLeaves(root, [], leaves);
+        if (leaves.length < 2) return;
+        var list = own(root, '.tab-list')[0] || root;
+
+        function go(leaf) {
+            leaf.path.forEach(function (s) { switchTab(s.btn, s.id); });
+            var top = list.getBoundingClientRect().top + window.pageYOffset - HEADER_OFFSET;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+
+        leaves.forEach(function (leaf, i) {
+            var nav = document.createElement('nav');
+            nav.className = 'commu-pager';
+            nav.setAttribute('aria-label', '話の移動');
+            if (i > 0) nav.appendChild(makeBtn('prev', '‹ 前の話', leaves[i - 1], go));
+            if (i < leaves.length - 1) nav.appendChild(makeBtn('next', '次の話 ›', leaves[i + 1], go));
+            leaf.panel.appendChild(nav);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.tab-group.dss-commu').forEach(function (g) {
+            // 別の dss-commu の中に入っているものは、外側でまとめて扱う
+            if (g.parentElement.closest('.tab-group.dss-commu')) return;
+            initGroup(g);
+        });
+    });
+})();
